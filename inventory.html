@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory - Automotive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+<script src="js/components.js"></script>
+<script>renderHeader('inventory');</script>
+
+<main>
+
+<section class="page-hero" style="background:linear-gradient(135deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.5) 100%),url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=80') center/cover no-repeat">
+  <div class="container">
+    <h1>Vehicle <span>Inventory</span></h1>
+    <p>Browse our extensive selection of premium vehicles. Find the car that matches your style and performance needs.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Inventory</span>
+    </div>
+  </div>
+</section>
+
+<section class="listing-page">
+  <div class="container listing-grid-layout">
+
+    <aside class="listing-sidebar">
+
+      <div class="widget reveal">
+        <h4><i class="fas fa-search"></i> Search</h4>
+        <form>
+          <div class="search-row">
+            <div>
+              <label>Make</label>
+              <select>
+                <option>All Makes</option>
+                <option>BMW</option><option>Porsche</option><option>Audi</option><option>Mercedes-Benz</option><option>Tesla</option><option>Land Rover</option><option>Chevrolet</option><option>Lexus</option><option>Ford</option>
+              </select>
+            </div>
+            <div>
+              <label>Model</label>
+              <select>
+                <option>All Models</option>
+                <option>M4</option><option>911</option><option>RS7</option><option>GT53</option><option>Model S</option><option>Sport</option><option>Corvette</option><option>LC 500</option><option>Mustang</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-row">
+            <div>
+              <label>Min Year</label>
+              <select>
+                <option>2021</option><option>2022</option><option>2023</option><option>2024</option>
+              </select>
+            </div>
+            <div>
+              <label>Max Year</label>
+              <select>
+                <option>2024</option><option>2023</option><option>2022</option><option>2021</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-row">
+            <div>
+              <label>Min Price</label>
+              <select>
+                <option>$50,000</option><option>$60,000</option><option>$70,000</option><option>$80,000</option><option>$90,000</option><option>$100,000</option>
+              </select>
+            </div>
+            <div>
+              <label>Max Price</label>
+              <select>
+                <option>$130,000</option><option>$120,000</option><option>$110,000</option><option>$100,000</option><option>$90,000</option><option>$80,000</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-checkboxes">
+            <label><input type="checkbox"> Certified</label>
+            <label><input type="checkbox"> Featured</label>
+            <label><input type="checkbox"> New Arrivals</label>
+            <label><input type="checkbox"> Electric</label>
+          </div>
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary" onclick="var selects=this.closest('form').querySelectorAll('select'); var filled=false; selects.forEach(function(s){if(s.selectedIndex>0)filled=true}); if(!filled){alert('fill the details');event.preventDefault()}"><i class="fas fa-search"></i> Search</button>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="widget reveal reveal-delay-1">
+        <h4><i class="fas fa-filter"></i> Condition</h4>
+        <div class="search-checkboxes" style="flex-direction:column;gap:8px">
+          <label><input type="checkbox" checked> New (3)</label>
+          <label><input type="checkbox" checked> Certified Pre-Owned (2)</label>
+          <label><input type="checkbox"> Used (4)</label>
+        </div>
+      </div>
+
+      <div class="widget reveal reveal-delay-2">
+        <h4><i class="fas fa-tag"></i> Price Range</h4>
+        <div style="padding:5px 0">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:#666;margin-bottom:10px">
+            <span>$50,000</span>
+            <span>$130,000+</span>
+          </div>
+          <div style="height:6px;background:#eee;border-radius:3px;position:relative;margin-bottom:15px">
+            <div style="position:absolute;left:10%;right:20%;height:100%;background:#c00;border-radius:3px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#222">
+            <span>$62,500</span>
+            <span>$128,500</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <div class="listing-main">
+
+      <div class="listing-toolbar reveal">
+        <div class="result-count"><i class="fas fa-car"></i> Showing <strong>1-9</strong> of <strong>24</strong> vehicles</div>
+        <div class="sort-by">
+          <label>Sort by:</label>
+          <select>
+            <option>Best Match</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Year: Newest First</option>
+            <option>Year: Oldest First</option>
+            <option>Mileage: Low to High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="listing-grid">
+
+        <a href="listing-detail.html" class="vehicle-card reveal">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80" alt="2023 BMW M4 Competition">
+            <div class="vehicle-badge">Certified</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2023 BMW M4 Competition</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 8k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Auto</div>
+            <div class="price">$74,500</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal reveal-delay-1">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="2022 Porsche 911 Carrera">
+            <div class="vehicle-badge" style="background:#ffa500">Featured</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2022 Porsche 911 Carrera</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 12k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> PDK</div>
+            <div class="price">$108,900</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal reveal-delay-2">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1605559424843-9e4c228f2232?w=600&q=80" alt="2024 Audi RS7 Performance">
+            <div class="vehicle-badge" style="background:#090">New</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2024 Audi RS7 Performance</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 3k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Auto</div>
+            <div class="price">$128,500</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1617727557342-d3c50f6cfc0b?w=600&q=80" alt="2021 Mercedes-AMG GT53">
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2021 Mercedes-AMG GT53</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 18k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Auto</div>
+            <div class="price">$89,900</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal reveal-delay-1">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=80" alt="2023 Tesla Model S Plaid">
+            <div class="vehicle-badge" style="background:#3498db">Electric</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2023 Tesla Model S Plaid</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 6k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Auto</div>
+            <div class="price">$94,990</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal reveal-delay-2">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80" alt="2022 Range Rover Sport">
+            <div class="vehicle-badge">Certified</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2022 Range Rover Sport</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 15k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Auto</div>
+            <div class="price">$82,500</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80" alt="2024 Chevrolet Corvette Z06">
+            <div class="vehicle-badge" style="background:#090">New</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2024 Chevrolet Corvette Z06</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 2k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Manual</div>
+            <div class="price">$118,000</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal reveal-delay-1">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80" alt="2021 Lexus LC 500 Convertible">
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2021 Lexus LC 500 Convertible</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 22k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Auto</div>
+            <div class="price">$72,500</div>
+          </div>
+        </a>
+
+        <a href="listing-detail.html" class="vehicle-card reveal reveal-delay-2">
+          <div class="vehicle-card-img">
+            <img src="https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=600&q=80" alt="2023 Ford Mustang GT Dark Horse">
+            <div class="vehicle-badge" style="background:#ffa500">Featured</div>
+          </div>
+          <div class="vehicle-card-body">
+            <h3>2023 Ford Mustang GT Dark Horse</h3>
+            <div class="meta"><i class="fas fa-road" style="color:#c00;width:14px"></i> 9k mi &nbsp;|&nbsp; <i class="fas fa-cog" style="color:#c00;width:14px"></i> Manual</div>
+            <div class="price">$62,500</div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="pagination reveal">
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#"><i class="fas fa-chevron-right"></i></a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="newsletter-section">
+  <div class="container">
+    <h2 class="reveal">Stay <span>Informed</span></h2>
+    <p class="reveal reveal-delay-1">Subscribe to our newsletter and be the first to know about new arrivals, exclusive deals, and automotive tips.</p>
+    <form class="newsletter-form reveal reveal-delay-2">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<div id="footer"></div>
+<script>renderFooter();</script>
+<script src="js/script.js"></script>
+</body>
+</html>

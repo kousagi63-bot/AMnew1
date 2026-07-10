@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Automotive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="header"></div>
+<script src="js/components.js"></script>
+<script>renderHeader('portfolio');</script>
+
+<main>
+
+<section class="page-hero">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="port.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="slide-overlay"></div>
+  <div class="container">
+    <h1>Our <span>Portfolio</span></h1>
+    <p>Explore our showcase of premium vehicle sales, restorations, custom builds, and professional detailing projects.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Portfolio</span>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-page">
+  <div class="container">
+    <div class="portfolio-filters reveal">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="sales">Sales</button>
+      <button data-filter="restorations">Restorations</button>
+      <button data-filter="custom">Custom Builds</button>
+      <button data-filter="detailing">Detailing</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal" data-category="sales">
+        <img src="image/pic1.webp" alt="Luxury Sedan Collection">
+        <div class="portfolio-overlay">
+          <h3>Luxury Sedan Collection</h3>
+          <p>Sales</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1" data-category="restorations">
+        <img src="image/pic2.webp" alt="1970 Mustang Restomod">
+        <div class="portfolio-overlay">
+          <h3>1970 Mustang Restomod</h3>
+          <p>Restorations</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2" data-category="custom">
+        <img src="image/pic3.webp" alt="Porsche 911 Widebody">
+        <div class="portfolio-overlay">
+          <h3>Porsche 911 Widebody</h3>
+          <p>Custom Builds</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal" data-category="detailing">
+        <img src="image/pic4.webp" alt="Tesla Model S Ceramic Coating">
+        <div class="portfolio-overlay">
+          <h3>Tesla Model S Ceramic Coating</h3>
+          <p>Detailing</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1" data-category="sales">
+        <img src="image/pic5.webp" alt="SUV Fleet Delivery">
+        <div class="portfolio-overlay">
+          <h3>SUV Fleet Delivery</h3>
+          <p>Sales</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2" data-category="restorations">
+        <img src="image/pic6.webp" alt="Classic Jag Restoration">
+        <div class="portfolio-overlay">
+          <h3>Classic Jag Restoration</h3>
+          <p>Restorations</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-section">
+  <div class="container">
+    <h2 class="reveal">Stay <span>Inspired</span></h2>
+    <p class="reveal reveal-delay-1">Subscribe to our newsletter for the latest portfolio updates, project highlights, and automotive inspiration.</p>
+    <form class="newsletter-form reveal reveal-delay-2">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<div id="footer"></div>
+<script>renderFooter();</script>
+<script src="js/script.js"></script>
+</body>
+</html>
